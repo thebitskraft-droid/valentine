@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propose Day - For My Baby 💍</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- START SCREEN OVERLAY --- */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #2a0a18 0%, #1a0508 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .start-btn {
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-btn 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn:hover {
+            background: #ffd700;
+            color: #333;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .start-msg {
+            margin-bottom: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #ffe3e3;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+        }
+
+        @keyframes pulse-btn {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+
+        /* Hide main content initially */
+        .container {
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+            max-width: 800px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            opacity: 0;
+            animation: float-up 10s infinite ease-in;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+            }
+
+            10% {
+                opacity: 0.9;
+            }
+
+            90% {
+                opacity: 0.9;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1) rotate(360deg);
+            }
+        }
+
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .music-player:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .music-icon {
+            font-size: 24px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Container styles moved up for visibility logic */
+
+        .date {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .ring-icon {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+                filter: brightness(1);
+            }
+
+            50% {
+                transform: scale(1.1) rotate(10deg);
+                filter: brightness(1.3);
+            }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+        }
+
+        .story-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .story-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: #ffe4e4;
+            margin-bottom: 20px;
+        }
+
+        .story-text {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #ffd700, transparent);
+            margin: 30px auto;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #ffd700;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- START OVERLAY -->
+    <div id="start-overlay">
+        <div class="start-msg">For My Future Wife... 💍</div>
+        <button class="start-btn" onclick="startExperience()">Tap to Reveal ❤️</button>
+    </div>
+
+    <div class="hearts-bg" id="heartsContainer"></div>
+    <div class="music-player" id="playerControl" onclick="toggleMusic()">
+        <span class="music-icon" id="musicIcon">🎵</span>
+    </div>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://pagalfree.com/musics/128-Itni%20Si%20Baat%20Hain%20-%20Azhar%20128%20Kbps.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainContent">
+        <div class="date">February 8th, 2026</div>
+        <div class="ring-icon">💍</div>
+        <h1>Propose Day</h1>
+
+        <div class="story-box">
+            <div class="story-title">My Forever Love, Baby,</div>
+            <p class="story-text">
+                Every single day, I choose you. Every morning I wake up, I propose to love you harder than yesterday.
+            </p>
+            <div class="divider"></div>
+            <p class="story-text">
+                You don't realize how deeply you've touched my soul, how your smile has become my favorite sight,
+                how your laughter has become my favorite sound. Your presence in my life is the best thing that
+                has ever happened to me.
+            </p>
+            <p class="story-text">
+                If I could, I would propose to you a million times over, because being with you is the easiest
+                and best decision I've ever made. You are my home, my peace, my forever.
+            </p>
+            <div class="divider"></div>
+            <p class="story-text">
+                <strong>I choose you today, tomorrow, and for all the days to come.</strong> 💕
+            </p>
+        </div>
+
+        <div class="signature">
+            Eternally Yours,<br>
+            Your Aalu 💍❤️
+        </div>
+    </div>
+
+    <script>
+        // Start Experience Function
+        function startExperience() {
+            // Hide overlay
+            document.getElementById('start-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-overlay').style.display = 'none';
+            }, 1000);
+
+            // Show main content
+            document.getElementById('mainContent').style.opacity = '1';
+
+            // Show and play music
+            const music = document.getElementById('bgMusic');
+            const player = document.getElementById('playerControl');
+            player.style.opacity = '1';
+
+            music.play().then(() => {
+                isPlaying = true;
+                musicIcon.textContent = '🎶';
+            }).catch(e => {
+                console.log('Audio play failed:', e);
+            });
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = '💕';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.getElementById('heartsContainer').appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createHeart, 350);
+
+        const music = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.textContent = '🎵';
+            } else {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                musicIcon.textContent = '🎶';
+            }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+
+</html>

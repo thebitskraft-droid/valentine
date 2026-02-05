@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Bibek - My Everything ❤️</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #ff6b9d;
+            --deep-pink: #c44569;
+            --light-pink: #ffeef8;
+            --purple: #a8457d;
+            --gold: #f9ca24;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+            color: var(--white);
+            scroll-behavior: smooth;
+        }
+
+        /* --- START SCREEN OVERLAY --- */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: radial-gradient(circle at center, #2a0a18 0%, #000000 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .start-btn {
+            background: transparent;
+            border: 2px solid var(--primary-pink);
+            color: var(--primary-pink);
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-btn 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn:hover {
+            background: var(--primary-pink);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.6);
+        }
+
+        .start-msg {
+            margin-bottom: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--light-pink);
+            text-align: center;
+            opacity: 0.8;
+        }
+
+        @keyframes pulse-btn {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 107, 157, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 107, 157, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 107, 157, 0);
+            }
+        }
+
+        /* Hide main content initially */
+        .main-content-wrapper {
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+        }
+
+        /* Floating Hearts Background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            opacity: 0;
+            animation: float-up 8s infinite ease-in;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.5);
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1);
+            }
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 107, 157, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            /* Hidden initially, shown after start */
+        }
+
+        .music-player:hover {
+            background: rgba(255, 107, 157, 0.2);
+            transform: scale(1.05);
+        }
+
+        .music-icon {
+            font-size: 24px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.2) 10%, transparent 40%);
+            animation: rotate 30s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: 0 0 30px rgba(255, 107, 157, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(255, 107, 157, 0.6);
+            }
+
+            to {
+                text-shadow: 0 0 40px rgba(255, 107, 157, 1), 0 0 60px rgba(255, 107, 157, 0.8);
+            }
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-family: 'Dancing Script', cursive;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Valentine Week Sections */
+        .valentine-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-content {
+            max-width: 900px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-day {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .section-message {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            line-height: 1.8;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Open Button */
+        .open-btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            margin-top: 20px;
+        }
+
+        .open-btn:hover {
+            background: white;
+            color: var(--deep-pink);
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .heart-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.1);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+
+            75% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* Rose Day */
+        .rose-day {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+        }
+
+        /* Propose Day */
+        .propose-day {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        /* Chocolate Day */
+        .chocolate-day {
+            background: linear-gradient(135deg, #7f5a83 0%, #0d324d 100%);
+        }
+
+        /* Teddy Day */
+        .teddy-day {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+        }
+
+        .teddy-day .section-day,
+        .teddy-day .section-title,
+        .teddy-day .section-message {
+            color: #5d4037;
+        }
+
+        .teddy-day .section-day {
+            color: #d84315;
+        }
+
+        .teddy-day .open-btn {
+            color: #5d4037;
+            border-color: #5d4037;
+        }
+
+        .teddy-day .open-btn:hover {
+            background: #5d4037;
+            color: white;
+        }
+
+        /* Promise Day */
+        .promise-day {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #333;
+        }
+
+        .promise-day .section-day,
+        .promise-day .section-title,
+        .promise-day .section-message {
+            color: #1a237e;
+        }
+
+        .promise-day .section-day {
+            color: #c2185b;
+        }
+
+        .promise-day .open-btn {
+            color: #1a237e;
+            border-color: #1a237e;
+        }
+
+        .promise-day .open-btn:hover {
+            background: #1a237e;
+            color: white;
+        }
+
+        /* Hug Day */
+        .hug-day {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #333;
+        }
+
+        .hug-day .section-day,
+        .hug-day .section-title,
+        .hug-day .section-message {
+            color: #4a148c;
+        }
+
+        .hug-day .section-day {
+            color: #e91e63;
+        }
+
+        .hug-day .open-btn {
+            color: #4a148c;
+            border-color: #4a148c;
+        }
+
+        .hug-day .open-btn:hover {
+            background: #4a148c;
+            color: white;
+        }
+
+        /* Kiss Day */
+        .kiss-day {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #fff;
+        }
+
+        /* Valentine's Day */
+        .valentine-day {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+        }
+
+        .final-message {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-family: 'Dancing Script', cursive;
+            line-height: 1.8;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .signature {
+            margin-top: 50px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+        }
+
+        /* SVG Hearts */
+        .svg-heart {
+            fill: currentColor;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .valentine-section {
+                padding: 60px 20px;
+            }
+
+            .section-message {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle-anim 2s infinite;
+        }
+
+        @keyframes sparkle-anim {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- START OVERLAY -->
+    <div id="start-overlay">
+        <div class="start-msg">For My Everything...</div>
+        <button class="start-btn" onclick="startExperience()">Tap to Enter ❤️</button>
+    </div>
+
+    <!-- MAIN CONTENT WRAPPER -->
+    <div class="main-content-wrapper" id="mainContent">
+
+        <!-- Floating Hearts -->
+        <div class="hearts-bg" id="heartsContainer"></div>
+
+        <!-- Music Player -->
+        <div class="music-player" id="playerControl" onclick="toggleMusic()">
+            <span class="music-icon" id="musicIcon">🎵</span>
+        </div>
+
+        <!-- Hidden Audio Element -->
+        <audio id="bgMusic" loop>
+            <source src="https://www.bensound.com/bensound-music/bensound-memories.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>For My Bibek</h1>
+                <p>A journey through our love story, one day at a time...</p>
+            </div>
+            <div class="scroll-down">Scroll Down ↓</div>
+        </section>
+
+        <!-- Rose Day - February 7th -->
+        <section class="valentine-section rose-day" id="rose-day">
+            <div class="section-content">
+                <svg class="heart-icon svg-heart" viewBox="0 0 24 24">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                <div class="section-day">February 7th</div>
+                <h2 class="section-title">Rose Day 🌹</h2>
+                <p class="section-message">
+                    Like a rose blooms in the morning light, my love for you grows brighter each day.
+                    You are the most beautiful flower in my garden of life, Bibek. Every petal represents
+                    a moment we've shared, every thorn a challenge we've overcome together. This rose is
+                    not just a symbol—it's my heart, blooming endlessly for you.
+                </p>
+                <a href="day1-rose.html" class="open-btn">Open Rose Day 🌹</a>
+            </div>
+        </section>
+
+        <!-- Propose Day - February 8th -->
+        <section class="valentine-section propose-day" id="propose-day">
+            <div class="section-content">
+                <svg class="heart-icon svg-heart" viewBox="0 0 24 24">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                <div class="section-day">February 8th</div>
+                <h2 class="section-title">Propose Day 💍</h2>
+                <p class="section-message">
+                    Every single day, I choose you. Every morning I wake up, I propose to love you harder than
+                    yesterday.
+                    You don't realize how deeply you've touched my soul, how your smile has become my favorite sight,
+                    how your laughter has become my favorite sound. If I could, I would propose to you a million times
+                    over, because being with you is the easiest and best decision I've ever made.
+                </p>
+                <a href="day2-propose.html" class="open-btn">Open Propose Day 💍</a>
+            </div>
+        </section>
+
+        <!-- Chocolate Day - February 9th -->
+        <section class="valentine-section chocolate-day" id="chocolate-day">
+            <div class="section-content">
+                <svg class="heart-icon svg-heart" viewBox="0 0 24 24" style="fill: #d2691e;">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                <div class="section-day">February 9th</div>
+                <h2 class="section-title">Chocolate Day 🍫</h2>
+                <p class="section-message">
+                    You're sweeter than any chocolate I've ever tasted. Our love is like the finest chocolate—
+                    rich, smooth, and utterly irresistible. Every moment with you melts my heart just like
+                    chocolate melts on the tongue. You bring sweetness to my life in ways you can't even imagine,
+                    Bibek. Thank you for being my daily dose of happiness.
+                </p>
+                <a href="day3-chocolate.html" class="open-btn">Open Chocolate Day 🍫</a>
+            </div>
+        </section>
+
+        <!-- Teddy Day - February 10th -->
+        <section class="valentine-section teddy-day" id="teddy-day">
+            <div class="section-content">
+                <div class="heart-icon" style="font-size: 80px;">🧸</div>
+                <div class="section-day">February 10th</div>
+                <h2 class="section-title">Teddy Day 🧸</h2>
+                <p class="section-message">
+                    Just like a teddy bear brings comfort and warmth, you are my safe haven. When the world feels
+                    too heavy, you're the arms I want to fall into. You're cuddly, adorable, and make everything
+                    better just by being there. I want to hold you close forever, my precious teddy bear. You're
+                    my comfort, my joy, my everything.
+                </p>
+                <a href="day4-teddy.html" class="open-btn">Open Teddy Day 🧸</a>
+            </div>
+        </section>
+
+        <!-- Promise Day - February 11th -->
+        <section class="valentine-section promise-day" id="promise-day">
+            <div class="section-content">
+                <div class="heart-icon" style="font-size: 80px;">🤝</div>
+                <div class="section-day">February 11th</div>
+                <h2 class="section-title">Promise Day 🤝</h2>
+                <p class="section-message">
+                    Today, I promise you my heart for eternity. I promise to love you on your worst days,
+                    celebrate you on your best days, and stand by you on all the ordinary days in between.
+                    I promise to be your biggest supporter, your partner in crime, your shoulder to cry on,
+                    and your reason to smile. I promise that no matter what life throws at us, my love for
+                    you will never waver. This is my solemn promise, Bibek.
+                </p>
+                <a href="day5-promise.html" class="open-btn">Open Promise Day 🤝</a>
+            </div>
+        </section>
+
+        <!-- Hug Day - February 12th -->
+        <section class="valentine-section hug-day" id="hug-day">
+            <div class="section-content">
+                <div class="heart-icon" style="font-size: 80px;">🤗</div>
+                <div class="section-day">February 12th</div>
+                <h2 class="section-title">Hug Day 🤗</h2>
+                <p class="section-message">
+                    Your hugs are my favorite place in the world. In your arms, I find peace, safety, and home.
+                    Every embrace tells a story—of comfort, of love, of belonging. I wish I could hug you tight
+                    right now and never let go. Your warmth is my sanctuary, your heartbeat is my lullaby.
+                    Thank you for holding me through storms and celebrating with me in sunshine.
+                </p>
+                <a href="day6-hug.html" class="open-btn">Open Hug Day 🤗</a>
+            </div>
+        </section>
+
+        <!-- Kiss Day - February 13th -->
+        <section class="valentine-section kiss-day" id="kiss-day">
+            <div class="section-content">
+                <div class="heart-icon" style="font-size: 80px;">💋</div>
+                <div class="section-day">February 13th</div>
+                <h2 class="section-title">Kiss Day 💋</h2>
+                <p class="section-message">
+                    Every kiss from you is a promise, a dream, a moment frozen in time. Your kisses speak
+                    volumes—they tell me I'm loved, I'm cherished, I'm yours. They're soft whispers of forever,
+                    gentle reminders of how lucky I am. In every kiss, I find our story, our connection, our
+                    unspoken bond. You make my heart skip beats with just one touch of your lips, Bibek.
+                </p>
+                <a href="day7-kiss.html" class="open-btn">Open Kiss Day 💋</a>
+            </div>
+        </section>
+
+        <!-- Valentine's Day - February 14th -->
+        <section class="valentine-section valentine-day" id="valentine-day">
+            <div class="section-content">
+                <svg class="heart-icon svg-heart" viewBox="0 0 24 24" style="width: 100px; height: 100px;">
+                    <path
+                        d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                </svg>
+                <div class="section-day">February 14th</div>
+                <h2 class="section-title">Valentine's Day ❤️</h2>
+                <p class="section-message">
+                    Happy Valentine's Day, my dearest Bibek! You are my greatest adventure, my sweetest dream,
+                    and my favorite reality. Every day with you feels like Valentine's Day because you fill my
+                    life with so much love, laughter, and joy.
+                </p>
+                <div class="final-message">
+                    You might not realize how much you mean to me, but let me tell you—you are my sunrise and
+                    my sunset, my first thought in the morning and my last wish at night. You are the reason
+                    I believe in love, the reason I smile for no reason, the reason my heart feels so full it
+                    might burst.<br><br>
+                    I love you more than words can express, more than actions can show. I love you in ways I
+                    didn't know were possible. You are my person, my soulmate, my forever.<br><br>
+                    Thank you for being YOU. Thank you for loving me. Thank you for making my world so beautiful.
+                    <br><br>
+                    <strong>I will love you until the stars stop shining, and even then, I will love you in the
+                        darkness.</strong>
+                </div>
+                <a href="day8-valentine.html" class="open-btn">Open Valentine's Day 💝</a>
+                <div class="signature">
+                    Forever Yours,<br>
+                    Your Girlfriend ❤️
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Start Experience Function
+        function startExperience() {
+            // Hide overlay
+            document.getElementById('start-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-overlay').style.display = 'none';
+            }, 1000);
+
+            // Show main content
+            document.getElementById('mainContent').style.opacity = '1';
+
+            // Show and play music
+            const music = document.getElementById('bgMusic');
+            const player = document.getElementById('playerControl');
+
+            player.style.opacity = '1';
+
+            music.play().then(() => {
+                isPlaying = true;
+                musicIcon.textContent = '🎶';
+            }).catch(e => {
+                console.log('Audio play failed:', e);
+                // Even if audio fails (rare with interaction), we start the visual experience
+            });
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart-float';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            document.getElementById('heartsContainer').appendChild(heart);
+
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 300);
+
+        // Create sparkles
+        function createSparkles() {
+            document.querySelectorAll('.valentine-section').forEach(section => {
+                for (let i = 0; i < 20; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 2 + 's';
+                    section.appendChild(sparkle);
+                }
+            });
+        }
+
+        createSparkles();
+
+        // Music Player Logic
+        const music = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.textContent = '🎵';
+            } else {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                musicIcon.textContent = '🎶';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 1s ease-out';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.section-content').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>

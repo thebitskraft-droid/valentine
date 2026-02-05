@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teddy Day - For My Buii 🧸</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #5d4037;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(93, 64, 55, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid rgba(93, 64, 55, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .music-player:hover {
+            background: rgba(93, 64, 55, 0.3);
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 40px 20px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .date {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #d84315;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .teddy-icon {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: hug 3s ease-in-out infinite;
+        }
+
+        @keyframes hug {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: scale(1.05) rotate(-5deg);
+            }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 30px;
+            color: #5d4037;
+        }
+
+        .story-box {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid rgba(93, 64, 55, 0.2);
+        }
+
+        .story-text {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #d84315, transparent);
+            margin: 30px auto;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #d84315;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="music-player" onclick="toggleMusic()">
+        <span class="music-icon" id="musicIcon" style="font-size:24px;">🎵</span>
+    </div>
+    <!-- Background Music -->
+    <!-- REPLACE THE SRC BELOW WITH YOUR MP3 FILE FOR 'Subhanallah (Kyun Dekhe Mujhe Tu Sirhane Lage)' -->
+    <audio id="bgMusic" loop>
+        <source src="https://pagalfree.com/musics/128-Subhanallah%20-%20Yeh%20Jawaani%20Hai%20Deewani%20128%20Kbps.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="date">February 10th, 2026</div>
+        <div class="teddy-icon">🧸</div>
+        <h1>Teddy Day</h1>
+
+        <div class="story-box">
+            <p class="story-text">
+                Just like a teddy bear brings comfort and warmth, you are my safe haven, Buii.
+                When the world feels too heavy, you're the arms I want to fall into.
+            </p>
+            <div class="divider"></div>
+            <p class="story-text">
+                <strong>You are my teddy, and I am yours.</strong> 🧸💕
+            </p>
+            <p class="story-text">
+                We're supposed to make each other laugh, bring comfort to each other, and guess what?
+                <em>We ARE doing exactly that!</em> Every giggle, every silly moment, every time we make
+                each other smile—that's us being the perfect teddies for each other.
+            </p>
+            <p class="story-text">
+                You're cuddly, adorable, and make everything better just by being there. I want to
+                hold you close forever, my precious teddy bear. You're my comfort, my joy, my laughter,
+                my everything.
+            </p>
+            <div class="divider"></div>
+            <p class="story-text">
+                <strong>In your arms, I find my home. And in my arms, I hope you find yours. 🧸💕</strong>
+            </p>
+        </div>
+
+        <div class="signature">
+            Cuddly Yours,<br>
+            Your Aalu 🧸❤️
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.textContent = '🎵';
+            } else {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                musicIcon.textContent = '🎶';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        document.addEventListener('click', function initAudio() {
+            if (!isPlaying) toggleMusic();
+            document.removeEventListener('click', initAudio);
+        }, { once: true });
+    </script>
+</body>
+
+</html>

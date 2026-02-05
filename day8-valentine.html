@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine? 💝</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- START SCREEN OVERLAY --- */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a0b2e 0%, #2e0b1f 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .start-btn {
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-btn 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn:hover {
+            background: #ffd700;
+            color: #2e0b1f;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .start-msg {
+            margin-bottom: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #fffde7;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes pulse-btn {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+
+        /* Hide main content initially */
+        .container {
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+            max-width: 900px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .music-player:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .date {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #ffd700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-icon {
+            font-size: 120px;
+            margin: 20px 0;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.1);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+
+            75% {
+                transform: scale(1.15);
+            }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        .proposal-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin: 30px 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .question {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 40px;
+            color: #ffe4e4;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .btn {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #4caf50, #8bc34a);
+            color: white;
+            box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 30px rgba(76, 175, 80, 0.6);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #f44336, #e91e63);
+            color: white;
+            box-shadow: 0 5px 20px rgba(244, 67, 54, 0.4);
+        }
+
+        .btn-no:hover {
+            transform: scale(1.05);
+        }
+
+        .shake {
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-10px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(10px);
+            }
+        }
+
+        .glitch {
+            animation: glitch-anim 0.3s;
+        }
+
+        @keyframes glitch-anim {
+            0% {
+                transform: translate(0);
+            }
+
+            20% {
+                transform: translate(-5px, 5px);
+                filter: hue-rotate(90deg);
+            }
+
+            40% {
+                transform: translate(-5px, -5px);
+                filter: hue-rotate(180deg);
+            }
+
+            60% {
+                transform: translate(5px, 5px);
+                filter: hue-rotate(270deg);
+            }
+
+            80% {
+                transform: translate(5px, -5px);
+                filter: hue-rotate(360deg);
+            }
+
+            100% {
+                transform: translate(0);
+                filter: hue-rotate(0deg);
+            }
+        }
+
+        .error-message {
+            font-family: 'Poppins', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin: 20px 0;
+            font-weight: bold;
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        /* Celebration Section */
+        .celebration {
+            display: none;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .poem-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 30px 0;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+            }
+        }
+
+        .poem-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #ffd700;
+            margin-bottom: 30px;
+        }
+
+        .poem-line {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            line-height: 2;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .signature {
+            margin-top: 50px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #ffd700;
+        }
+
+        /* Tihar Lights / Diyas */
+        .diya-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            display: none;
+        }
+
+        .diya {
+            position: absolute;
+            font-size: 40px;
+            opacity: 0;
+            animation: diya-bloom 2s ease-out forwards;
+        }
+
+        @keyframes diya-bloom {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2) rotate(180deg);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        .light-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: radial-gradient(circle, #ffd700, #ff6b00);
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ffd700;
+            animation: twinkle 1.5s infinite;
+        }
+
+        @keyframes twinkle {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(0.8);
+            }
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            animation: firework-burst 1s ease-out forwards;
+        }
+
+        @keyframes firework-burst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(var(--x), var(--y)) scale(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                min-width: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- START OVERLAY -->
+    <div id="start-overlay">
+        <div class="start-msg">And Finally... ❤️</div>
+        <button class="start-btn" onclick="startExperience()">The Big Question 💝</button>
+    </div>
+
+    <div class="music-player" id="playerControl" onclick="toggleMusic()">
+        <span class="music-icon" id="musicIcon" style="font-size:24px;">🎵</span>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://pagalfree.com/musics/128-Lae%20Dooba%20-%20Aiyaary%20128%20Kbps.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Diya/Lights Container -->
+    <div class="diya-container" id="diyaContainer"></div>
+
+    <div class="container" id="mainContent">
+        <!-- Proposal Section -->
+        <div id="proposalSection">
+            <div class="date">February 14th, 2026</div>
+            <div class="heart-icon">💝</div>
+            <h1>Valentine's Day</h1>
+
+            <div class="proposal-box">
+                <p class="question">Will You Be My Valentine, Baby?</p>
+
+                <div class="error-message" id="errorMessage"></div>
+
+                <div class="buttons" id="buttonContainer">
+                    <button class="btn btn-yes" onclick="handleYes()">Yes! ❤️</button>
+                    <button class="btn btn-no" onclick="handleNo()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Celebration Section (Hidden initially) -->
+        <div class="celebration" id="celebrationSection">
+            <div class="date">February 14th, 2026</div>
+            <h1>I Knew It! 💕</h1>
+
+            <div class="poem-box">
+                <div class="poem-title">For My Baby, My Everything</div>
+
+                <p class="poem-line">I want to see you win, in everything you do,</p>
+                <p class="poem-line">Every dream you're chasing, I'm right here cheering for you.</p>
+                <p class="poem-line">Every goal you're thinking, every plan in your mind,</p>
+                <p class="poem-line">I'll be there beside you, every step, every climb.</p>
+
+                <p class="poem-line" style="margin-top: 30px;">No matter what comes, no matter the fight,</p>
+                <p class="poem-line">I'll stand by your side, through the darkest of nights.</p>
+                <p class="poem-line">Your happiness is mine, your smile is my goal,</p>
+                <p class="poem-line">I want you happy always, that's what fills my soul.</p>
+
+                <p class="poem-line" style="margin-top: 30px;">Forever and always, through sunshine and rain,</p>
+                <p class="poem-line">Through joy and through sorrow, through pleasure and pain.</p>
+                <p class="poem-line">I'll be your constant, your rock, your home,</p>
+                <p class="poem-line">With me by your side, you'll never be alone.</p>
+
+                <p class="poem-line" style="margin-top: 30px; font-weight: 600; font-size: clamp(1.2rem, 3vw, 1.6rem);">
+                    You are my forever, my always, my all,<br>
+                    Together we'll rise, together we'll stand tall.<br>
+                    I love you, Baby, more than words can say,<br>
+                    Happy Valentine's Day, my love, forever and a day. 💕
+                </p>
+            </div>
+
+            <div class="signature">
+                Yours Forever,<br>
+                Your Aalu ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Start Experience Function
+        function startExperience() {
+            // Hide overlay
+            document.getElementById('start-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-overlay').style.display = 'none';
+            }, 1000);
+
+            // Show main content
+            document.getElementById('mainContent').style.opacity = '1';
+
+            // Show and play music
+            const music = document.getElementById('bgMusic');
+            const player = document.getElementById('playerControl');
+            player.style.opacity = '1';
+
+            music.play().then(() => {
+                isPlaying = true;
+                musicIcon.textContent = '🎶';
+            }).catch(e => {
+                console.log('Audio play failed:', e);
+            });
+        }
+
+        let noClickCount = 0;
+        const errorMessages = [
+            "❌ Try Again!",
+            "⚠️ Incorrect Answer!",
+            "😠 Error! System Glitch!",
+            "😡 ANGRY! Click YES!"
+        ];
+
+        function handleNo() {
+            const errorMsg = document.getElementById('errorMessage');
+            const buttonContainer = document.getElementById('buttonContainer');
+            const proposalBox = document.querySelector('.proposal-box');
+
+            // Show error message
+            errorMsg.textContent = errorMessages[Math.min(noClickCount, 3)];
+            errorMsg.style.display = 'block';
+
+            // Shake buttons
+            buttonContainer.classList.add('shake');
+            setTimeout(() => buttonContainer.classList.remove('shake'), 500);
+
+            // Glitch effect on the box
+            proposalBox.classList.add('glitch');
+            setTimeout(() => proposalBox.classList.remove('glitch'), 300);
+
+            // Flash red background
+            if (noClickCount >= 2) {
+                document.body.style.animation = 'flash 0.5s';
+                setTimeout(() => document.body.style.animation = '', 500);
+            }
+
+            noClickCount++;
+        }
+
+        function handleYes() {
+            // Hide proposal section
+            document.getElementById('proposalSection').style.display = 'none';
+
+            // Show celebration section
+            document.getElementById('celebrationSection').style.display = 'block';
+
+            // Trigger Tihar lights
+            createTiharLights();
+
+            // Create fireworks
+            createFireworks();
+        }
+
+        function createTiharLights() {
+            const container = document.getElementById('diyaContainer');
+            container.style.display = 'block';
+
+            // Create diyas around the screen
+            const positions = [
+                { top: '10%', left: '10%' },
+                { top: '10%', left: '50%' },
+                { top: '10%', left: '90%' },
+                { top: '50%', left: '5%' },
+                { top: '50%', left: '95%' },
+                { top: '90%', left: '10%' },
+                { top: '90%', left: '50%' },
+                { top: '90%', left: '90%' },
+                { top: '30%', left: '30%' },
+                { top: '30%', left: '70%' },
+                { top: '70%', left: '30%' },
+                { top: '70%', left: '70%' }
+            ];
+
+            positions.forEach((pos, index) => {
+                setTimeout(() => {
+                    const diya = document.createElement('div');
+                    diya.className = 'diya';
+                    diya.innerHTML = '🪔';
+                    diya.style.top = pos.top;
+                    diya.style.left = pos.left;
+                    diya.style.animationDelay = (index * 0.1) + 's';
+                    container.appendChild(diya);
+                }, index * 100);
+            });
+
+            // Create light particles
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const light = document.createElement('div');
+                    light.className = 'light-particle';
+                    light.style.top = Math.random() * 100 + '%';
+                    light.style.left = Math.random() * 100 + '%';
+                    light.style.animationDelay = Math.random() * 1.5 + 's';
+                    container.appendChild(light);
+                }, i * 50);
+            }
+        }
+
+        function createFireworks() {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight * 0.5;
+
+                    for (let j = 0; j < 30; j++) {
+                        const firework = document.createElement('div');
+                        firework.className = 'firework';
+                        firework.style.left = x + 'px';
+                        firework.style.top = y + 'px';
+                        firework.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                        firework.style.setProperty('--x', (Math.random() - 0.5) * 200 + 'px');
+                        firework.style.setProperty('--y', (Math.random() - 0.5) * 200 + 'px');
+                        document.body.appendChild(firework);
+
+                        setTimeout(() => firework.remove(), 1000);
+                    }
+                }, i * 800);
+            }
+        }
+
+        // Music Player
+        const music = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.textContent = '🎵';
+            } else {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                musicIcon.textContent = '🎶';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // CSS for flash animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes flash {
+                0%, 100% { filter: brightness(1); }
+                50% { filter: brightness(0.5) hue-rotate(180deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

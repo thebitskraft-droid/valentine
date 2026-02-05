@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hug Day - For My Buii 🤗</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            color: #4a148c;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* --- START SCREEN OVERLAY --- */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #2c0e3e 0%, #1a0826 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .start-btn {
+            background: transparent;
+            border: 2px solid #ffd700;
+            color: #ffd700;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-btn 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn:hover {
+            background: #ffd700;
+            color: #2c0e3e;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .start-msg {
+            margin-bottom: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #fffde7;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        @keyframes pulse-btn {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(255, 215, 0, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 215, 0, 0);
+            }
+        }
+
+        /* Hide main content initially */
+        .container {
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+            max-width: 800px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(74, 20, 140, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid rgba(74, 20, 140, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .music-player:hover {
+            background: rgba(74, 20, 140, 0.3);
+            transform: scale(1.05);
+        }
+
+        .date {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #e91e63;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .hug-icon {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: embrace 2s ease-in-out infinite;
+        }
+
+        @keyframes embrace {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 30px;
+            color: #4a148c;
+        }
+
+        .story-box {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid rgba(233, 30, 99, 0.2);
+        }
+
+        .story-text {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #e91e63, transparent);
+            margin: 30px auto;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #e91e63;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- START OVERLAY -->
+    <div id="start-overlay">
+        <div class="start-msg">A Hug That Feels Like Home... 🤗</div>
+        <button class="start-btn" onclick="startExperience()">Tap for Warmth ❤️</button>
+    </div>
+
+    <div class="music-player" id="playerControl" onclick="toggleMusic()">
+        <span class="music-icon" id="musicIcon" style="font-size:24px;">🎵</span>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://pagalfree.com/musics/128-Le%20Aaunga%20-%20Satyaprem%20Ki%20Katha%20128%20Kbps.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainContent">
+        <div class="date">February 12th, 2026</div>
+        <div class="hug-icon">🤗</div>
+        <h1>Hug Day</h1>
+
+        <div class="story-box">
+            <p class="story-text">
+                Your hugs are my favorite place in the world, Buii. In your arms, I find peace, safety, and home.
+            </p>
+            <div class="divider"></div>
+            <p class="story-text">
+                Every embrace tells a story—of comfort, of love, of belonging. I wish I could hug you tight
+                right now and never let go.
+            </p>
+            <p class="story-text">
+                Your warmth is my sanctuary, your heartbeat is my lullaby. When you hold me, the entire world
+                fades away and it's just us—perfectly at peace.
+            </p>
+            <div class="divider"></div>
+            <p class="story-text">
+                Thank you for holding me through storms and celebrating with me in sunshine. Thank you for
+                being my safe space, my home.
+            </p>
+            <p class="story-text">
+                <strong>Your arms are where I belong. 🤗💕</strong>
+            </p>
+        </div>
+
+        <div class="signature">
+            Wrapped in Your Love,<br>
+            Your Aalu 🤗❤️
+        </div>
+    </div>
+
+    <script>
+        // Start Experience Function
+        function startExperience() {
+            // Hide overlay
+            document.getElementById('start-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-overlay').style.display = 'none';
+            }, 1000);
+
+            // Show main content
+            document.getElementById('mainContent').style.opacity = '1';
+
+            // Show and play music
+            const music = document.getElementById('bgMusic');
+            const player = document.getElementById('playerControl');
+            player.style.opacity = '1';
+
+            music.play().then(() => {
+                isPlaying = true;
+                musicIcon.textContent = '🎶';
+            }).catch(e => {
+                console.log('Audio play failed:', e);
+            });
+        }
+
+        const music = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.textContent = '🎵';
+            } else {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                musicIcon.textContent = '🎶';
+            }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+
+</html>

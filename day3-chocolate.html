@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate Day - For My Buii 🍫</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #7f5a83 0%, #0d324d 100%);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- START SCREEN OVERLAY --- */
+        #start-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1f1a21 0%, #050d14 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-out;
+        }
+
+        .start-btn {
+            background: transparent;
+            border: 2px solid #d2691e;
+            color: #d2691e;
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            font-family: 'Dancing Script', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse-btn 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn:hover {
+            background: #d2691e;
+            color: white;
+            box-shadow: 0 0 30px rgba(210, 105, 30, 0.6);
+        }
+
+        .start-msg {
+            margin-bottom: 20px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #ffd7a8;
+            text-shadow: 0 0 10px rgba(210, 105, 30, 0.5);
+        }
+
+        @keyframes pulse-btn {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(210, 105, 30, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(210, 105, 30, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(210, 105, 30, 0);
+            }
+        }
+
+        /* Hide main content initially */
+        .container {
+            opacity: 0;
+            transition: opacity 1.5s ease-in;
+            max-width: 800px;
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Floating chocolates */
+        .chocolates-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .chocolate-float {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            opacity: 0;
+            animation: float-sweet 12s infinite ease-in;
+        }
+
+        @keyframes float-sweet {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+            }
+
+            10% {
+                opacity: 0.9;
+            }
+
+            90% {
+                opacity: 0.9;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(720deg) scale(1);
+            }
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(210, 105, 30, 0.3);
+            backdrop-filter: blur(10px);
+            padding: 12px 18px;
+            border-radius: 50px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .music-player:hover {
+            background: rgba(210, 105, 30, 0.5);
+            transform: scale(1.05);
+        }
+
+        .music-icon {
+            font-size: 24px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* Content Styling */
+        .date {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #d2691e;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .chocolate-icon {
+            font-size: 100px;
+            margin: 20px 0;
+            animation: melt 4s ease-in-out infinite;
+        }
+
+        @keyframes melt {
+
+            0%,
+            100% {
+                transform: scale(1) translateY(0);
+            }
+
+            50% {
+                transform: scale(1.05) translateY(-10px);
+            }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(3rem, 8vw, 5rem);
+            margin-bottom: 30px;
+            text-shadow: 0 0 30px rgba(210, 105, 30, 0.8);
+        }
+
+        .story-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 2px solid rgba(210, 105, 30, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+        }
+
+        .story-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: #ffd7a8;
+            margin-bottom: 20px;
+        }
+
+        .story-text {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            line-height: 1.8;
+            font-weight: 300;
+            margin-bottom: 25px;
+        }
+
+        .memory {
+            background: rgba(210, 105, 30, 0.2);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #d2691e;
+        }
+
+        .memory-label {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #ffd7a8;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, rgba(210, 105, 30, 0.3) 0%, rgba(210, 105, 30, 0.5) 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, transparent, #d2691e, transparent);
+            margin: 30px auto;
+        }
+
+        .signature {
+            margin-top: 40px;
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: #d2691e;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- START OVERLAY -->
+    <div id="start-overlay">
+        <div class="start-msg">For My Sweet Joy... 🍫</div>
+        <button class="start-btn" onclick="startExperience()">Tap to Unwrap ❤️</button>
+    </div>
+
+    <!-- Falling Chocolates -->
+    <div class="chocolates-bg" id="chocolatesContainer"></div>
+
+    <!-- Music Player -->
+    <div class="music-player" id="playerControl" onclick="toggleMusic()">
+        <span class="music-icon" id="musicIcon">🎵</span>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source
+            src="https://pagalfree.com/musics/128-Tera%20Hone%20Laga%20Hoon%20-%20Ajab%20Prem%20Ki%20Ghazab%20Kahani%20128%20Kbps.mp3"
+            type="audio/mpeg">
+    </audio>
+
+    <!-- Main Content -->
+    <div class="container" id="mainContent">
+        <div class="date">February 9th, 2026</div>
+        <div class="chocolate-icon">🍫</div>
+        <h1>Chocolate Day</h1>
+
+        <div class="story-box">
+            <div class="story-title">My Sweet Baby,</div>
+            <p class="story-text">
+                You're sweeter than any chocolate I've ever tasted. Our love is like the finest chocolate—
+                rich, smooth, and utterly irresistible. Every moment with you melts my heart just like
+                chocolate melts on the tongue.
+            </p>
+
+            <div class="divider"></div>
+
+            <div class="memory">
+                <div class="memory-label">🍫 You ARE My Chocolate</div>
+                <p class="story-text">
+                    Buii, do you know what real chocolate tastes like? It's not just sweet—it's
+                    <span class="highlight">amazing, comforting, and makes everything better.</span>
+                    That's exactly what YOU are to me.
+                </p>
+                <p class="story-text">
+                    <strong>You are my chocolate that feels amazing.</strong> 🍫✨
+                </p>
+                <p class="story-text">
+                    When I'm with you, the world tastes sweeter. Your smile is like the first bite of
+                    my favorite chocolate—it melts away all my worries and fills my heart with pure joy.
+                </p>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="memory">
+                <div class="memory-label">💕 Our Sweet Memories</div>
+                <p class="story-text">
+                    Remember all those times we <strong>went to lunch together</strong>, collecting money
+                    to spend on our little dates? Those weren't just lunches, Baby—they were moments
+                    where we built our dreams together, one day at a time.
+                </p>
+                <p class="story-text">
+                    We shared chocolates, we shared laughs, we shared everything. And every single time,
+                    you made me realize that happiness isn't in expensive things—it's in simple moments
+                    with the right person.
+                </p>
+                <p class="story-text">
+                    <em>And that right person is YOU.</em> ❤️
+                </p>
+            </div>
+
+            <div class="divider"></div>
+
+            <p class="story-text">
+                You bring sweetness to my life in ways you can't even imagine. Thank you for being
+                my daily dose of happiness, my sweetest addiction, my favorite flavor of love.
+            </p>
+            <p class="story-text">
+                <strong>You're not just sweet, Buii—you're the sweetest thing that's ever happened to me.</strong>
+            </p>
+        </div>
+
+        <div class="signature">
+            Sweetly Yours,<br>
+            Your Aalu 🍫❤️
+        </div>
+    </div>
+
+    <script>
+        // Start Experience Function
+        function startExperience() {
+            // Hide overlay
+            document.getElementById('start-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('start-overlay').style.display = 'none';
+            }, 1000);
+
+            // Show main content
+            document.getElementById('mainContent').style.opacity = '1';
+
+            // Show and play music
+            const music = document.getElementById('bgMusic');
+            const player = document.getElementById('playerControl');
+            player.style.opacity = '1';
+
+            music.play().then(() => {
+                isPlaying = true;
+                musicIcon.textContent = '🎶';
+            }).catch(e => {
+                console.log('Audio play failed:', e);
+            });
+        }
+
+        // Create falling chocolates
+        function createChocolate() {
+            const chocolate = document.createElement('div');
+            chocolate.className = 'chocolate-float';
+            chocolate.innerHTML = '🍫';
+            chocolate.style.left = Math.random() * 100 + 'vw';
+            chocolate.style.animationDelay = Math.random() * 5 + 's';
+            chocolate.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.getElementById('chocolatesContainer').appendChild(chocolate);
+
+            setTimeout(() => chocolate.remove(), 12000);
+        }
+
+        setInterval(createChocolate, 400);
+
+        // Music Player
+        const music = document.getElementById('bgMusic');
+        const musicIcon = document.getElementById('musicIcon');
+        let isPlaying = false;
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.textContent = '🎵';
+            } else {
+                music.play().catch(e => console.log('Audio play failed:', e));
+                musicIcon.textContent = '🎶';
+            }
+            isPlaying = !isPlaying;
+        }
+    </script>
+</body>
+
+</html>
